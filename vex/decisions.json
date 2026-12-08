@@ -1,3 +1,30 @@
 {
-  "decisions": []
+  "comment": "Reviewed decisions about findings in the published image; scripts/make-vex.py reads this file. A finding no decision covers is published as under_investigation, never as not affected, and a decision that says not_affected needs a claim that is checked on every image. This image is a Debian shell for init containers: it runs whatever script it is given, so nothing in it can honestly be called out of the execute path. These are therefore standing rules that say what is true of every finding and what is done about it; none says not_affected.",
+  "decisions": [
+    {
+      "vulnerability": "*",
+      "fix": "not_available",
+      "status": "affected",
+      "reviewed": "2026-12-08",
+      "evidence": "The scanner matched {package} {version}, which is installed in this image, to this advisory (severity {severity}). No fixed version is published, and a shell that runs whatever script it is given gives nothing here to show the vulnerable code is out of reach, so it is treated as affected.",
+      "action_statement": "No fixed version of {package} exists yet. The image is rebuilt from scratch every Monday and installs Debian's fix with `apt-get upgrade` as soon as it is published; this statement is replaced by that rebuild's own. Until then the newest image is all a user can apply."
+    },
+    {
+      "vulnerability": "*",
+      "fix": "available",
+      "purl_prefix": "pkg:deb/",
+      "status": "affected",
+      "reviewed": "2026-12-08",
+      "evidence": "The scanner matched {package} {version}, which is installed in this image, to this advisory (severity {severity}); Debian has published a fixed version ({fix_versions}). A shell that runs whatever script it is given gives nothing here to show the vulnerable code is out of reach, so it is treated as affected until the fix is installed.",
+      "action_statement": "Pull the newest image: the weekly rebuild installs {fix_versions} with `apt-get upgrade`. A build that still shows this finding was made before the fix was published."
+    },
+    {
+      "vulnerability": "*",
+      "fix": "available",
+      "status": "affected",
+      "reviewed": "2026-12-08",
+      "evidence": "The scanner matched {package} {version}, which is compiled into one of the helpers this image builds from source (wait-for-port, render-template, ini-file, scuttle, yq), to this advisory (severity {severity}); a fixed version ({fix_versions}) exists. A shell that runs whatever script it is given gives nothing here to show the vulnerable code is out of reach, so it is treated as affected until the fix is in the image.",
+      "action_statement": "A fixed version ({fix_versions}) of {package} exists. The helper is built at a pinned release, so the Monday rebuild does not move it: it moves when the pin in the Dockerfile is bumped, by a pull request."
+    }
+  ]
 }
