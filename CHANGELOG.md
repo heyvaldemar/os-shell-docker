@@ -9,6 +9,12 @@ and the pipeline that builds it.
 
 ## [Unreleased]
 
+### Security
+
+- **`golang:1.27-bookworm` was rebuilt upstream**; the pin moved from `sha256:d4287285014a…` to `sha256:c86144cee9ad…`. Same tag and the same toolchain inside (`GOLANG_VERSION=1.27.5`), a rebuilt base: the usual shape of a security fix in a base layer. The published tags carry it once the image is rebuilt, tested and signed from this commit.
+- **`debian:trixie-slim` was rebuilt upstream**; the pin moved from `sha256:8aa5a7bf5a19…` to `sha256:353279db7fe2…`. Same tag, a rebuilt base: the usual shape of a security fix in a base layer. The published tags carry it once the image is rebuilt, tested and signed from this commit.
+- **`debian:bookworm-slim` was rebuilt upstream**; the pin moved from `sha256:e67eeead736f…` to `sha256:8fc23199a669…`. Same tag, a rebuilt base: the usual shape of a security fix in a base layer. The published tags carry it once the image is rebuilt, tested and signed from this commit.
+
 ## [1.0.7] - 2026-12-08
 
 ### Added
