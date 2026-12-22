@@ -11,6 +11,9 @@ and the pipeline that builds it.
 
 ### Security
 
+- **`golang:1.27-bookworm` was rebuilt upstream**; the pin moved from `sha256:d4287285014a…` to `sha256:d545147393d9…`. Same tag and the same toolchain inside (`GOLANG_VERSION=1.27.5`), a rebuilt base: the usual shape of a security fix in a base layer. The published tags carry it once the image is rebuilt, tested and signed from this commit.
+- **`debian:trixie-slim` was rebuilt upstream**; the pin moved from `sha256:8aa5a7bf5a19…` to `sha256:faa19aad47c2…`. Same tag, a rebuilt base: the usual shape of a security fix in a base layer. The published tags carry it once the image is rebuilt, tested and signed from this commit.
+- **`debian:bookworm-slim` was rebuilt upstream**; the pin moved from `sha256:e67eeead736f…` to `sha256:8fc23199a669…`. Same tag, a rebuilt base: the usual shape of a security fix in a base layer. The published tags carry it once the image is rebuilt, tested and signed from this commit.
 - **`golang.org/x/net` moves past CVE-2026-97044** (HIGH, denial of service in `net/http`, fixed in v0.64.0), which stopped the weekly rebuild of 21 December at the CVE gate. Two helpers carried v0.62.0. scuttle now gets v0.64.0, with `golang.org/x/text` v0.44.0, which it requires. yq moves from v4.54.3 to its release v4.55.1, built from commit `c445872` with the modules that release names (`golang.org/x/net` v0.65.0); it also adds the `startswith` and `endswith` operators.
 
 ## [1.0.7] - 2026-12-08
