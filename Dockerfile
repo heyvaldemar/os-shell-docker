@@ -28,7 +28,7 @@ ARG DEBIAN_MAJOR=12
 # still works. The other four are built with the modules their releases name,
 # and the CVE gate is what says that is still enough.
 # ──────────────────────────────────────────────────────────────────────────────
-FROM --platform=$BUILDPLATFORM golang:1.27-bookworm@sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e AS tools
+FROM --platform=$BUILDPLATFORM golang:1.27-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS tools
 
 ARG TARGETOS
 ARG TARGETARCH
@@ -72,8 +72,8 @@ RUN set -euo pipefail; \
 # ──────────────────────────────────────────────────────────────────────────────
 # Stage 2: the image. Both bases are pinned by digest; DEBIAN_MAJOR picks one.
 # ──────────────────────────────────────────────────────────────────────────────
-FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c AS base-12
-FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS base-13
+FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS base-12
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS base-13
 
 # hadolint ignore=DL3006
 FROM base-${DEBIAN_MAJOR} AS final
