@@ -9,6 +9,10 @@ and the pipeline that builds it.
 
 ## [Unreleased]
 
+### Security
+
+- **`golang.org/x/net` moves past CVE-2026-97044** (HIGH, denial of service in `net/http`, fixed in v0.64.0), which stopped the weekly rebuild of 21 December at the CVE gate. Two helpers carried v0.62.0. scuttle now gets v0.64.0, with `golang.org/x/text` v0.44.0, which it requires. yq moves from v4.54.3 to its release v4.55.1, built from commit `c445872` with the modules that release names (`golang.org/x/net` v0.65.0); it also adds the `startswith` and `endswith` operators.
+
 ## [1.0.7] - 2026-12-08
 
 ### Added
