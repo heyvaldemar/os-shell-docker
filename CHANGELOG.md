@@ -15,6 +15,7 @@ and the pipeline that builds it.
 
 ### Fixed
 
+- **The links on the Docker Hub page work.** Docker Hub does not know this repository, so `LICENSE`, `SECURITY.md` and every other relative link of the README led to a 404 there. The publish workflow now sends them written out in full, and `tests/docker-hub-page.py` fails when a link leads nowhere or when the page would be longer than the 25,000 bytes Docker Hub keeps.
 - **The label names the licences the image carries.** `org.opencontainers.image.licenses` said `MIT`, which is the licence of this repository's files, of scuttle and of yq, not of `wait-for-port`, `render-template` and `ini-file`, which are Apache-2.0. It is now `MIT AND Apache-2.0`. The texts were already in `/opt/bitnami/common/licenses`; the README has a Licences section. No program changes.
 
 ### Security
