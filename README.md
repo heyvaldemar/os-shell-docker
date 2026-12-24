@@ -4,9 +4,9 @@
 [![Docker Pulls](https://img.shields.io/docker/pulls/heyvaldemar/os-shell.svg)](https://hub.docker.com/r/heyvaldemar/os-shell)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/heyvaldemar/os-shell-docker/badge)](https://scorecard.dev/viewer/?uri=github.com/heyvaldemar/os-shell-docker)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16090/badge)](https://www.bestpractices.dev/projects/16090)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Licences: MIT, Apache-2.0](https://img.shields.io/badge/licences-MIT%20%7C%20Apache--2.0-blue.svg)](#licences)
 
-A Debian shell for the init containers Helm charts run before their application: fixing the owner of a data volume, setting a kernel parameter, waiting for a port. Rebuilt every week, signed, and laid out like `bitnami/os-shell`, so a chart written for that image runs on this one unchanged.
+A Debian shell for the init containers Helm charts run before their application: fixing the owner of a data volume, setting a kernel parameter, waiting for a port. Rebuilt every week, signed, and laid out like `bitnami/os-shell`, so a chart written for that image runs on this one unchanged. Not affiliated with or endorsed by Broadcom (Bitnami).
 
 `bitnami/os-shell` has published one tag since August 2025: `latest`, and it is no longer Debian. It is built on VMware Photon OS 5.0. The versioned Debian tags stopped at `12-debian-12-r51` on 2025-08-19 and live on, unmaintained, as `bitnamilegacy/os-shell`, pulled 3.07 million times by 2026-11-12. A chart that pinned one of those tags stopped receiving fixes that day: on 2026-11-10 Trivy found 19 critical and 152 high findings in `12-debian-12-r51`, and 122 of them have a fix that image will never get.
 
@@ -148,11 +148,25 @@ grype "$IMAGE@$AMD64" --vex vex.openvex.json
 ```bash
 docker build --build-arg DEBIAN_MAJOR=12 -t os-shell:12 .
 ./tests/drop-in-test.sh os-shell:12
+./tests/licences-test.sh os-shell:12
 ./scripts/cve-gate.sh os-shell:12
 ./tests/charts-e2e.sh os-shell:12        # needs kind and helm
 ```
 
 `tests/drop-in-test.sh` compares on `linux/amd64`, the platform of the reference image; on an arm64 host, build with `--platform linux/amd64`.
+
+## Licences
+
+The image is labelled `MIT AND Apache-2.0`. Whose is what:
+
+| What | Licence | Where the text is |
+|---|---|---|
+| This repository: the `Dockerfile`, the scripts, the tests | MIT | [LICENSE](LICENSE) |
+| `wait-for-port`, `render-template` and `ini-file`, from Bitnami | Apache-2.0 | `/opt/bitnami/common/licenses` in the image |
+| [scuttle](https://github.com/redboxllc/scuttle), by Redbox and Monzo, and [yq](https://github.com/mikefarah/yq), by Mike Farah | MIT | `/opt/bitnami/common/licenses` in the image |
+| Debian's packages, `curl`, `jq` and `perl` among them | each its own | `/usr/share/doc/<package>/copyright` in the image |
+
+`tests/licences-test.sh` runs on every build. It fails when a program that neither Debian's base image nor a package brought has no licence in the image, or when the label names other licences than the ones there.
 
 ## Bugs, changes and vulnerabilities
 
