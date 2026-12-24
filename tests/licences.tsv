@@ -1,0 +1,7 @@
+# Programs on PATH that no distribution package owns.
+# program	directory in the image with its licence	SPDX name
+ini-file	/opt/bitnami/common/licenses/ini-file	Apache-2.0
+render-template	/opt/bitnami/common/licenses/render-template	Apache-2.0
+scuttle	/opt/bitnami/common/licenses/scuttle	MIT
+wait-for-port	/opt/bitnami/common/licenses/wait-for-port	Apache-2.0
+yq	/opt/bitnami/common/licenses/yq	MIT

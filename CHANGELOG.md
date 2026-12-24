@@ -9,6 +9,14 @@ and the pipeline that builds it.
 
 ## [Unreleased]
 
+### Added
+
+- **A test that the image says whose software is in it.** `tests/licences-test.sh` lists every program on the image's `PATH` that no distribution package owns and fails when one is not in `tests/licences.tsv`, when its licence's text is not in the image, or when the label names other licences than the list. A program added without its licence now stops the build. `tests/plants.tsv` has a plant for each.
+
+### Fixed
+
+- **The label names the licences the image carries.** `org.opencontainers.image.licenses` said `MIT`, which is the licence of this repository's files, of scuttle and of yq, not of `wait-for-port`, `render-template` and `ini-file`, which are Apache-2.0. It is now `MIT AND Apache-2.0`. The texts were already in `/opt/bitnami/common/licenses`; the README has a Licences section. No program changes.
+
 ### Security
 
 - **`golang:1.27-bookworm` was rebuilt upstream**; the pin moved from `sha256:d4287285014a…` to `sha256:d545147393d9…`. Same tag and the same toolchain inside (`GOLANG_VERSION=1.27.5`), a rebuilt base: the usual shape of a security fix in a base layer. The published tags carry it once the image is rebuilt, tested and signed from this commit.

@@ -81,6 +81,13 @@ jobs:
           MAJOR: ${{ matrix.line.major }}
         run: ./tests/drop-in-test.sh "os-shell:${MAJOR}"
 
+      # Every program that is not a distribution package's has its licence in
+      # the image, and the label names those licences.
+      - name: The image says whose software is in it
+        env:
+          MAJOR: ${{ matrix.line.major }}
+        run: ./tests/licences-test.sh "os-shell:${MAJOR}"
+
       # No critical or high finding that a rebuild can remove.
       - name: No fixable critical or high finding
         env:
@@ -102,7 +109,7 @@ jobs:
 
       - name: The tests, shown each violation they exist for
         if: matrix.line.major == '12'
-        run: python3 tests/plant-violations.py -- bash -c "docker build -q --build-arg DEBIAN_MAJOR=12 -t os-shell:plant . >/dev/null && ./tests/drop-in-test.sh os-shell:plant >/dev/null 2>&1 && ./scripts/cve-gate.sh os-shell:plant >/dev/null 2>&1"
+        run: python3 tests/plant-violations.py -- bash -c "docker build -q --build-arg DEBIAN_MAJOR=12 -t os-shell:plant . >/dev/null && ./tests/licences-test.sh os-shell:plant >/dev/null 2>&1 && ./tests/drop-in-test.sh os-shell:plant >/dev/null 2>&1 && ./scripts/cve-gate.sh os-shell:plant >/dev/null 2>&1"
 
   # The steps that sign, attest, name and read back a published image, shown
   # each failure they exist for. It runs the same action the build job runs
@@ -298,7 +305,7 @@ jobs:
             org.opencontainers.image.title=os-shell
             org.opencontainers.image.description=A Debian ${{ matrix.line.major }} shell for init containers, rebuilt weekly, signed; a drop-in for bitnami/os-shell.
             org.opencontainers.image.vendor=heyvaldemar
-            org.opencontainers.image.licenses=MIT
+            org.opencontainers.image.licenses=MIT AND Apache-2.0
             io.heyvaldemar.os-shell.debian=${{ matrix.line.major }}
 
       # COSIGN IS INSTALLED BEFORE ANYTHING IS PUSHED. On 5 November 2026, in
