@@ -1,4 +1,4 @@
-# Programs on PATH that no distribution package owns.
+# Programs on PATH that neither the base image nor a distribution package brought.
 # program	directory in the image with its licence	SPDX name
 ini-file	/opt/bitnami/common/licenses/ini-file	Apache-2.0
 render-template	/opt/bitnami/common/licenses/render-template	Apache-2.0
